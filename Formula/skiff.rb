@@ -22,7 +22,6 @@ class Skiff < Formula
   end
 
   test do
-    # skiff prints usage and exits 1 when called without args
-    assert_match "before.yaml", shell_output("#{bin}/skiff --help 2>&1", 1)
+    assert_match "before.yaml", shell_output("#{bin}/skiff --help 2>&1")
   end
 end
