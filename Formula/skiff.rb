@@ -1,17 +1,17 @@
 class Skiff < Formula
   desc "Structured kubernetes diff"
   homepage "https://github.com/nhomble/skiff"
-  version "0.1.0"
+  version "0.2.1"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/nhomble/skiff/releases/download/v0.1.0/skiff-darwin-arm64"
-      sha256 "36004efe65cc777bda6d71874e478c6baf02808a101833271929a31a2f6c3fda"
+      url "https://github.com/nhomble/skiff/releases/download/v0.2.1/skiff-darwin-arm64"
+      sha256 "beecf5d28b01b0ca3d20159548b39b63ec5b69315cce277089938521e737aea3"
     end
     on_intel do
-      url "https://github.com/nhomble/skiff/releases/download/v0.1.0/skiff-darwin-amd64"
-      sha256 "848ff33e795129424a850828e02aa39594c0601f2a3d0b6969b978e1742336d2"
+      url "https://github.com/nhomble/skiff/releases/download/v0.2.1/skiff-darwin-amd64"
+      sha256 "fdd80df36e0ae5c21f597c4cddeeec9f5d52e5367fcaf58c6ebe9eb73ccc0dce"
     end
   end
 
