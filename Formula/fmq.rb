@@ -7,11 +7,11 @@ class Fmq < Formula
   on_macos do
     on_arm do
       url "https://github.com/nhomble/fmq/releases/download/v0.2.1/fmq-aarch64-apple-darwin.tar.gz"
-      sha256 "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      sha256 "f93602ad3a75d828a26bb9cbefc6b6dcbac814eac940ae26dfa91ec844dfde4c"
     end
     on_intel do
       url "https://github.com/nhomble/fmq/releases/download/v0.2.1/fmq-x86_64-apple-darwin.tar.gz"
-      sha256 "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      sha256 "ea1d3a83c4c6fadf852d0cbb0261f23ffcafb9c0c7441528b6f46a5bdf67fda7"
     end
   end
 
