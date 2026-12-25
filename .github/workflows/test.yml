@@ -1,0 +1,42 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  bump-script:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s bump -v
+
+  # Re-bumping each formula to its own version must change nothing. This fails
+  # if a checksum does not match the file Homebrew would download.
+  formula-checksums:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: |
+          for f in $(grep -l '/releases/download/' Formula/*.rb); do
+            echo "== $f"
+            version=$(sed -nE 's/^ *version "([^"]+)".*/\1/p' "$f")
+            python3 bump/bump.py "$f" "v$version"
+          done
+          git diff --exit-code
+
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./bump
+        with:
+          formula: fmq
+          tag: v0.2.1
+          token: ${{ github.token }}
+          dry-run: "true"

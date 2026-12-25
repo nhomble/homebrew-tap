@@ -1,0 +1,64 @@
+name: Bump Homebrew formula
+description: Point a formula in nhomble/homebrew-tap at a new release and open a PR
+
+inputs:
+  formula:
+    description: Formula name, without .rb
+    required: true
+  tag:
+    description: Release tag, e.g. v0.3.0. Its assets must already be uploaded.
+    required: true
+  token:
+    description: Token with contents and pull request write access to the tap
+    required: true
+  dry-run:
+    description: Set to "true" to show the change without pushing or opening a PR
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - name: Checkout tap
+      uses: actions/checkout@v4
+      with:
+        repository: nhomble/homebrew-tap
+        ref: main
+        token: ${{ inputs.token }}
+        path: .homebrew-tap
+
+    - name: Update formula
+      shell: bash
+      working-directory: .homebrew-tap
+      env:
+        FORMULA: ${{ inputs.formula }}
+        TAG: ${{ inputs.tag }}
+      run: |
+        [[ "$FORMULA" =~ ^[a-z0-9][a-z0-9_-]*$ ]] \
+          || { echo "::error::invalid formula name: $FORMULA"; exit 1; }
+        python3 "$GITHUB_ACTION_PATH/bump.py" "Formula/$FORMULA.rb" "$TAG"
+        git diff
+
+    - name: Open PR
+      if: inputs.dry-run != 'true'
+      shell: bash
+      working-directory: .homebrew-tap
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        FORMULA: ${{ inputs.formula }}
+        TAG: ${{ inputs.tag }}
+      run: |
+        if git diff --quiet; then
+          echo "$FORMULA is already up to date"
+          exit 0
+        fi
+        title="$FORMULA ${TAG#v}"
+        branch="bump/$FORMULA-${TAG#v}"
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git checkout -b "$branch"
+        git commit -m "$title" -- "Formula/$FORMULA.rb"
+        # The branch belongs to this action; a re-run replaces its own commit.
+        git push --force origin "$branch"
+        if [ -z "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
+          gh pr create --base main --head "$branch" --title "$title" --body "Automated bump for $title."
+        fi
