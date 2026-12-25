@@ -17,20 +17,11 @@ brew tap nhomble/tap
 | `git-timeline` | Git plugin to print a timeline of changes across a repo + submodules | https://github.com/nhomble/git-timeline             |
 | `zing`         | Faithful ping rewrite in Zig, with opt-in UX niceties                | https://github.com/nhomble/zing                     |
 
-### Stable (binary) installs
-
 ```sh
 brew install nhomble/tap/skiff
 brew install nhomble/tap/fmq
+brew install nhomble/tap/git-timeline
 brew install nhomble/tap/zing
-```
-
-### HEAD (build from source) installs
-
-`git-timeline` has no tagged release, so it builds from `main`:
-
-```sh
-brew install --HEAD nhomble/tap/git-timeline
 ```
 
 ## Repo naming
