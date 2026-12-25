@@ -41,17 +41,15 @@ doesn't care about the local folder name.
 
 ## Maintenance
 
-Each formula lives in `Formula/<name>.rb`. To bump a release:
+Source repos bump their formula with the [`bump`](bump/action.yml) action, after
+release assets are uploaded:
 
-1. Push a new tag in the source repo, publish a GitHub Release with assets.
-2. Update `version`, `url`, and `sha256` in the corresponding formula here.
-3. Commit and push.
-
-To compute a new SHA256:
-
-```sh
-curl -sL https://github.com/nhomble/<repo>/releases/download/vX.Y.Z/<asset> \
-  | shasum -a 256
+```yaml
+- uses: nhomble/homebrew-tap/bump@main
+  with:
+    formula: <name>
+    tag: ${{ github.ref_name }}
+    token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
 ```
 
 ## Testing locally
