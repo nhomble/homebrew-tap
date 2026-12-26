@@ -22,12 +22,6 @@ brew install nhomble/tap/fmq
 brew install nhomble/tap/zing
 ```
 
-## Repo naming
-
-The GitHub repo **must** be named `homebrew-tap` for `brew tap nhomble/tap` to
-resolve. This directory may be named differently locally — that's fine, git
-doesn't care about the local folder name.
-
 ## Maintenance
 
 Source repos bump their formula with the [`bump`](bump/action.yml) action, after
