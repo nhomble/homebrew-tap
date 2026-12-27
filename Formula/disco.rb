@@ -1,17 +1,17 @@
 class Disco < Formula
   desc "Music visualizer for the terminal"
   homepage "https://github.com/nhomble/disco"
-  url "https://github.com/nhomble/disco/releases/download/v0.1.0/disco-darwin-arm64"
-  sha256 "b4a499858f00147c44c729e8ec3403f3ed72f2043023e30ea91f48a21aece4e6"
-  version "0.1.0"
+  url "https://github.com/nhomble/disco/releases/download/v0.1.1/disco-darwin-arm64"
+  sha256 "89dd2ec7e8af999d561bed2fa90ddf920b9d015b67119751adaf9dd8d8ad286d"
+  version "0.1.1"
   license "MIT"
 
   depends_on :macos
 
   on_macos do
     on_intel do
-      url "https://github.com/nhomble/disco/releases/download/v0.1.0/disco-darwin-amd64"
-      sha256 "1143de6d41e883cfd220c6bca8524dc12f0ec24d1ca873c6b47f88d2ee406548"
+      url "https://github.com/nhomble/disco/releases/download/v0.1.1/disco-darwin-amd64"
+      sha256 "839c4f3f67cda9ca1ea7b4d4aed5b4bf754dc267d7e61e2644a278f75a983829"
     end
   end
 
