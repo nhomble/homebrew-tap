@@ -1,5 +1,5 @@
 class Disco < Formula
-  desc "Draw numbers as moving pictures in your terminal"
+  desc "Music visualizer for the terminal"
   homepage "https://github.com/nhomble/disco"
   url "https://github.com/nhomble/disco/releases/download/v0.1.0/disco-darwin-arm64"
   sha256 "b4a499858f00147c44c729e8ec3403f3ed72f2043023e30ea91f48a21aece4e6"
