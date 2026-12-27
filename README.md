@@ -16,12 +16,14 @@ brew tap nhomble/tap
 | `fmq`          | jq for markdown frontmatter                                          | https://github.com/nhomble/fmq                      |
 | `zing`         | Faithful ping rewrite in Zig, with opt-in UX niceties                | https://github.com/nhomble/zing                     |
 | `bpm`          | Print the tempo of whatever your machine is playing                  | https://github.com/nhomble/bpm                      |
+| `disco`        | Draw numbers as moving pictures in your terminal                     | https://github.com/nhomble/disco                    |
 
 ```sh
 brew install nhomble/tap/skiff
 brew install nhomble/tap/fmq
 brew install nhomble/tap/zing
 brew install nhomble/tap/bpm
+brew install nhomble/tap/disco
 ```
 
 ## Maintenance
